@@ -1,36 +1,35 @@
-import React, { useState, useRef } from "react";
+import { useState } from "react";
 import sidebarOpenIcon from './assets/chevron_backward.svg';
 import sidebarClosedIcon from './assets/chevron_forward.svg';
 import "./Sidebar.css";
 
 const Sidebar = ({ onSearch }) => {
-    const [isOpen, toggleSidebar] = useState(false);
-    const ref = useRef();
-
-    const handleToggle = () => {
-        if (isOpen) {
-            ref.current.style.transform = "translateX(450px)";
-        } else {
-            ref.current.style.transform = "translateX(0px)";
-        }
-        toggleSidebar(!isOpen);
-    };
+    const [isOpen, setIsOpen] = useState(false);
 
     const handleSearchInputChange = (event) => {
-        onSearch(event.target.value); // Pass the search term to the parent component
+        onSearch(event.target.value);
     };
 
-    /* TODO: Switch Icons depending on sidebar status */
     return (
-        <div 
-            ref={ref} 
+        <aside
             id="sidebar" 
             className={`sidebar ${isOpen ? "open" : "closed"}`}
+            aria-label="Map controls"
         >
-            <button id="sidebarButton" onClick={handleToggle}>
-                <img src={sidebarClosedIcon} alt="Close Sidebar" />
+            <button
+                id="sidebarButton"
+                onClick={() => setIsOpen((open) => !open)}
+                aria-expanded={isOpen}
+                aria-controls="sidebar-menu"
+                aria-label={isOpen ? "Close map controls" : "Open map controls"}
+            >
+                <img
+                    src={isOpen ? sidebarOpenIcon : sidebarClosedIcon}
+                    alt=""
+                    aria-hidden="true"
+                />
             </button>
-            <div className="menu">
+            <div className="menu" id="sidebar-menu" hidden={!isOpen}>
                 { /*
                 <h2>Season</h2>
                 <select>
@@ -43,16 +42,17 @@ const Sidebar = ({ onSearch }) => {
                 <h2>Search</h2>
                 <hr />
                 <input 
+                    aria-label="Search ingredients"
                     type="text" 
                     placeholder="Search Ingredient" 
-                    onChange={handleSearchInputChange} // Call the function on input change
+                    onChange={handleSearchInputChange}
                 />
                 {/* 
                 Additional sidebar content 
                 <h3>Types</h3>
                 */}
             </div>
-        </div>
+        </aside>
     );
 }
 

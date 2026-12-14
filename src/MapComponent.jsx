@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { MapContainer, ImageOverlay } from 'react-leaflet';
 import L from 'leaflet';
 import MarkerObjects from './MarkerObjects';
@@ -19,13 +19,15 @@ function MapComponent() {
   }
 
   return (
-    <div style={{ display: 'flex' }}>
+    <main className="map-layout">
       <Sidebar onSearch={handleSearch} />
       <MapContainer 
         style={{ width: '100vw', height: '100vh' }}
         center={[500, 960]} 
         zoom={0}
         minZoom={-2}
+        maxBounds={bounds}
+        attributionControl={false}
         crs={L.CRS.Simple}
       >
         <ImageOverlay
@@ -36,7 +38,7 @@ function MapComponent() {
         />
         <MarkerObjects filter={filter} />
       </MapContainer>
-    </div>
+    </main>
   );
 }
 
