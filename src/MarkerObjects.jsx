@@ -6,13 +6,16 @@ import items from "./lib/itemData.json";
 
 const markerObjects = buildMarkers(coordinates, items);
 
-function MarkerObjects({ filter, visibleTypes }) {
-    const filteredMarkers = filterMarkers(markerObjects, filter, visibleTypes);
+function MarkerObjects({ filter, visibleTypes, season, includeUnavailable }) {
+    const filteredMarkers = filterMarkers(markerObjects, filter, visibleTypes, {
+        season,
+        includeUnavailable,
+    });
 
     return (
         <>
             {filteredMarkers.map((marker) => (
-                <MarkerComponent key={marker.id} markerObject={marker} />
+                <MarkerComponent key={marker.id} markerObject={marker} season={season} />
             ))}
         </>
     );

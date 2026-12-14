@@ -66,6 +66,67 @@
   margin-top: 2rem;
 }
 
+.season-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.season-heading h2 { margin: 0; }
+
+.unavailable-option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.season-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.season-option {
+  position: relative;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.season-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.season-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0.5rem 0.25rem;
+  background: #292929;
+  border: 1px solid #555;
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.season-option input:checked + span {
+  color: #17130a;
+  background: #f4c84a;
+  border-color: #fff3bd;
+  font-weight: 700;
+}
+
+.season-option input:focus-visible + span {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
 .category-heading h2 { margin: 0; }
 
 .category-actions {
@@ -225,6 +286,7 @@
 }
 
 @media (max-width: 380px) {
+  .season-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .category-list { grid-template-columns: 1fr; }
   .category-heading { align-items: flex-start; flex-direction: column; }
 }

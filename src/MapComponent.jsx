@@ -7,10 +7,22 @@ import { ALL_MARKER_TYPES, MARKER_CATEGORIES } from './markerCategories.js';
 
 import "leaflet/dist/leaflet.css";
 import mapImageUrl from './assets/game-map.png';
+import summerMapImageUrl from './assets/game-map-summer.png';
+import autumnMapImageUrl from './assets/game-map-autumn.png';
+import winterMapImageUrl from './assets/game-map-winter.png';
+
+const SEASON_MAPS = {
+  spring: mapImageUrl,
+  summer: summerMapImageUrl,
+  autumn: autumnMapImageUrl,
+  winter: winterMapImageUrl,
+};
 
 function MapComponent() {
   const [filter, setFilter] = useState("");
   const [visibleTypes, setVisibleTypes] = useState(() => new Set(ALL_MARKER_TYPES));
+  const [season, setSeason] = useState("spring");
+  const [includeUnavailable, setIncludeUnavailable] = useState(false);
   const bounds = [
     [0, 0], 
     [1080, 1920]
@@ -42,6 +54,10 @@ function MapComponent() {
         onSearch={setFilter}
         onToggleCategory={handleCategoryToggle}
         onSetAllCategories={handleSetAllCategories}
+        season={season}
+        onSeasonChange={setSeason}
+        includeUnavailable={includeUnavailable}
+        onIncludeUnavailableChange={setIncludeUnavailable}
       />
       <MapContainer 
         style={{ width: '100vw', height: '100vh' }}
@@ -53,12 +69,17 @@ function MapComponent() {
         crs={L.CRS.Simple}
       >
         <ImageOverlay
-          url={mapImageUrl}
+          url={SEASON_MAPS[season]}
           bounds={bounds}
           opacity={1}
           zIndex={10}
         />
-        <MarkerObjects filter={filter} visibleTypes={visibleTypes} />
+        <MarkerObjects
+          filter={filter}
+          visibleTypes={visibleTypes}
+          season={season}
+          includeUnavailable={includeUnavailable}
+        />
       </MapContainer>
     </main>
   );

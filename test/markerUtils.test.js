@@ -80,6 +80,23 @@ test("filterMarkers combines search and category visibility", () => {
   assert.deepEqual(filterMarkers(markers, "", new Set()), []);
 });
 
+test("filterMarkers hides seasonally unavailable markers unless requested", () => {
+  const markers = [
+    { itemName: "Asparagus", itemType: "vegetable" },
+    { itemName: "Sorghum", itemType: "grain" },
+    { itemName: "Town Hall", itemType: "building" },
+  ];
+
+  assert.deepEqual(
+    filterMarkers(markers, "", undefined, { season: "winter", includeUnavailable: false }),
+    [markers[1], markers[2]],
+  );
+  assert.deepEqual(
+    filterMarkers(markers, "", undefined, { season: "winter", includeUnavailable: true }),
+    markers,
+  );
+});
+
 test("all production coordinates resolve to valid, supported markers", () => {
   const coordinates = readJson("../src/lib/coordinates.json");
   const items = readJson("../src/lib/itemData.json");

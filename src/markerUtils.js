@@ -1,3 +1,5 @@
+import { getSeasonAvailability } from "./seasonAvailability.js";
+
 export function buildMarkers(coordinates, items) {
   return coordinates.flatMap((location, index) => {
     const item = items[location.id];
@@ -21,12 +23,18 @@ export function buildMarkers(coordinates, items) {
   });
 }
 
-export function filterMarkers(markers, searchTerm = "", visibleTypes) {
+export function filterMarkers(markers, searchTerm = "", visibleTypes, seasonOptions) {
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase();
-  if (!normalizedSearch && !visibleTypes) return markers;
+  if (!normalizedSearch && !visibleTypes && !seasonOptions) return markers;
 
-  return markers.filter(({ itemName, itemType }) =>
-    (!visibleTypes || visibleTypes.has(itemType)) &&
-    (!normalizedSearch || itemName.toLocaleLowerCase().includes(normalizedSearch)),
-  );
+  return markers.filter(({ itemName, itemType }) => {
+    const availability = seasonOptions
+      ? getSeasonAvailability(itemName, seasonOptions.season)
+      : "unknown";
+    const seasonIsVisible = !seasonOptions || seasonOptions.includeUnavailable || availability !== "unavailable";
+
+    return seasonIsVisible &&
+      (!visibleTypes || visibleTypes.has(itemType)) &&
+      (!normalizedSearch || itemName.toLocaleLowerCase().includes(normalizedSearch));
+  });
 }

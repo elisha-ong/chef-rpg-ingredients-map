@@ -9,6 +9,10 @@ const Sidebar = ({
     onSearch,
     onToggleCategory,
     onSetAllCategories,
+    season,
+    onSeasonChange,
+    includeUnavailable,
+    onIncludeUnavailableChange,
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const activeCategoryCount = categories.filter((category) =>
@@ -73,6 +77,37 @@ const Sidebar = ({
                     placeholder="Search Ingredient" 
                     onChange={handleSearchInputChange}
                 />
+                <div className="season-heading">
+                    <h2>Season</h2>
+                    <label className="unavailable-option">
+                        <input
+                            type="checkbox"
+                            checked={includeUnavailable}
+                            onChange={(event) => onIncludeUnavailableChange(event.target.checked)}
+                        />
+                        Show unavailable
+                    </label>
+                </div>
+                <fieldset className="season-list">
+                    <legend className="visually-hidden">Current season</legend>
+                    {[
+                        ["spring", "Spring"],
+                        ["summer", "Summer"],
+                        ["autumn", "Autumn"],
+                        ["winter", "Winter"],
+                    ].map(([value, label]) => (
+                        <label key={value} className="season-option">
+                            <input
+                                type="radio"
+                                name="season"
+                                value={value}
+                                checked={season === value}
+                                onChange={() => onSeasonChange(value)}
+                            />
+                            <span>{label}</span>
+                        </label>
+                    ))}
+                </fieldset>
                 <div className="category-heading">
                     <h2>Categories</h2>
                     <div className="category-actions">
