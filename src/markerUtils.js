@@ -1,5 +1,6 @@
 import { getSeasonAvailability } from "./seasonAvailability.js";
 
+
 export function buildMarkers(coordinates, items) {
   return coordinates.flatMap((location, index) => {
     const item = items[location.id];

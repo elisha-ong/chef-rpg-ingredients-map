@@ -1,4 +1,4 @@
-import { Marker, Popup } from 'react-leaflet';
+import { Marker, Tooltip, Popup } from 'react-leaflet';
 import { Icon } from 'leaflet';
 
 import icons from './iconMapper.js';
@@ -32,6 +32,7 @@ function MarkerComponent({ markerObject, season }) {
     <Marker
         position={markerObject.position}
         icon={icon}>
+        <Tooltip direction="top" offset={[0, -32]}>{markerObject.itemName}</Tooltip>
         <Popup>
           <strong>{markerObject.itemName}</strong>
           <br />

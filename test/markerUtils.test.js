@@ -97,6 +97,7 @@ test("filterMarkers hides seasonally unavailable markers unless requested", () =
   );
 });
 
+
 test("all production coordinates resolve to valid, supported markers", () => {
   const coordinates = readJson("../src/lib/coordinates.json");
   const items = readJson("../src/lib/itemData.json");
