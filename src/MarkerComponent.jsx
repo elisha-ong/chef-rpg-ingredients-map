@@ -2,6 +2,7 @@ import { Marker, Tooltip, Popup } from 'react-leaflet';
 import { Icon } from 'leaflet';
 
 import icons from './iconMapper.js';
+import ingredientIcons from './ingredientIconMapper.js';
 
 const markerIcons = Object.fromEntries(
   Object.entries(icons).map(([type, iconUrl]) => [
@@ -10,8 +11,15 @@ const markerIcons = Object.fromEntries(
   ]),
 );
 
+const ingredientMarkerIcons = Object.fromEntries(
+  Object.entries(ingredientIcons).map(([name, iconUrl]) => [
+    name,
+    new Icon({ iconUrl, iconSize: [38, 38], iconAnchor: [19, 38] }),
+  ]),
+);
+
 function MarkerComponent({ markerObject }) {
-  const icon = markerIcons[markerObject.itemType];
+  const icon = ingredientMarkerIcons[markerObject.itemName] ?? markerIcons[markerObject.itemType];
 
   if (!icon) return null;
 
