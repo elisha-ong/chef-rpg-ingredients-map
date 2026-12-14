@@ -1,30 +1,36 @@
 # Chef RPG Interactive Map 👨‍🍳
 
-The goal of this repository is to make it easier for players to search for an ingredient, fish, or an npc.
+An interactive map that helps Chef RPG players find ingredients, fish, NPCs, and other points of interest.
 
-## Tasks
-- [x] Make marker objects accessible by other components
-- [x] Populate the map with markers
-- [ ] Show more details when user clicks on a marker
-- [x] Side bar for map key or to toggle the visibility of markers (?)
-- [ ] Change map ingredients depending on the season (Need game data for this)
-- [ ] Add possible fish per area
-- [ ] Multi-language support
-- [ ] Use tailwindcss
+**[Open the live map](https://chef-rpg-ingredients-map.vercel.app)**
 
-## How to Contribute
- 1. Fork this repository
- 2. Clone and install by:
-     * cd chef-rpg-ingredients-map
-     * npm install
-     * npm run dev
- 3. Submit a pull request and describe changes you made
+## Development
 
-## React + Vite
+Requires Node.js 20 or newer.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+```sh
+npm install
+npm run dev
+```
 
-Currently, two official plugins are available:
+Before submitting a pull request, run:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm run check
+```
+
+## Roadmap
+
+- Richer marker details
+- Seasonal ingredient availability
+- Fish by area
+- Marker type filters
+- Multi-language support
+
+## Contributing
+
+Fork the repository, create a focused branch, and open a pull request describing your changes. Include updated data attribution when adding game-derived assets or information.
+
+## Attribution
+
+Chef RPG and its visual assets belong to their respective owners. This is an unofficial, community-made reference tool and is not affiliated with the game's developers.

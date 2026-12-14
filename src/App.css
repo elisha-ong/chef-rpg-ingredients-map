@@ -1,0 +1,13 @@
+.app,
+.map-layout {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.leaflet-container { background: #111; }
+
+.leaflet-tooltip {
+  font-weight: 600;
+  pointer-events: none;
+}
