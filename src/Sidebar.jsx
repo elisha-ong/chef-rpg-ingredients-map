@@ -3,7 +3,13 @@ import sidebarOpenIcon from './assets/chevron_backward.svg';
 import sidebarClosedIcon from './assets/chevron_forward.svg';
 import "./Sidebar.css";
 
-const Sidebar = ({ onSearch }) => {
+const Sidebar = ({
+    categories,
+    visibleTypes,
+    onSearch,
+    onToggleCategory,
+    onSetAllCategories,
+}) => {
     const [isOpen, setIsOpen] = useState(false);
 
     const handleSearchInputChange = (event) => {
@@ -18,6 +24,7 @@ const Sidebar = ({ onSearch }) => {
         >
             <button
                 id="sidebarButton"
+                className="sidebar-toggle"
                 onClick={() => setIsOpen((open) => !open)}
                 aria-expanded={isOpen}
                 aria-controls="sidebar-menu"
@@ -30,27 +37,33 @@ const Sidebar = ({ onSearch }) => {
                 />
             </button>
             <div className="menu" id="sidebar-menu" hidden={!isOpen}>
-                { /*
-                <h2>Season</h2>
-                <select>
-                    <option>Spring</option>
-                    <option>Summer</option>
-                    <option>Fall</option>
-                    <option>Winter</option>
-                </select>
-                */}
                 <h2>Search</h2>
-                <hr />
                 <input 
                     aria-label="Search ingredients"
                     type="text" 
                     placeholder="Search Ingredient" 
                     onChange={handleSearchInputChange}
                 />
-                {/* 
-                Additional sidebar content 
-                <h3>Types</h3>
-                */}
+                <div className="category-heading">
+                    <h2>Categories</h2>
+                    <div className="category-actions">
+                        <button type="button" onClick={() => onSetAllCategories(true)}>Show all</button>
+                        <button type="button" onClick={() => onSetAllCategories(false)}>Hide all</button>
+                    </div>
+                </div>
+                <fieldset className="category-list">
+                    <legend className="visually-hidden">Visible marker categories</legend>
+                    {categories.map((category) => (
+                        <label key={category.id} className="category-option">
+                            <input
+                                type="checkbox"
+                                checked={category.types.every((type) => visibleTypes.has(type))}
+                                onChange={() => onToggleCategory(category.types)}
+                            />
+                            <span>{category.label}</span>
+                        </label>
+                    ))}
+                </fieldset>
             </div>
         </aside>
     );

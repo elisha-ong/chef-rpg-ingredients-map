@@ -21,11 +21,12 @@ export function buildMarkers(coordinates, items) {
   });
 }
 
-export function filterMarkers(markers, searchTerm = "") {
+export function filterMarkers(markers, searchTerm = "", visibleTypes) {
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase();
-  if (!normalizedSearch) return markers;
+  if (!normalizedSearch && !visibleTypes) return markers;
 
-  return markers.filter(({ itemName }) =>
-    itemName.toLocaleLowerCase().includes(normalizedSearch),
+  return markers.filter(({ itemName, itemType }) =>
+    (!visibleTypes || visibleTypes.has(itemType)) &&
+    (!normalizedSearch || itemName.toLocaleLowerCase().includes(normalizedSearch)),
   );
 }

@@ -66,6 +66,20 @@ test("filterMarkers returns no matches without mutating input", () => {
   assert.deepEqual(markers, [{ itemName: "Apple" }]);
 });
 
+test("filterMarkers combines search and category visibility", () => {
+  const markers = [
+    { itemName: "Wild Carrot", itemType: "vegetable" },
+    { itemName: "Wild Rice", itemType: "grain" },
+    { itemName: "Sorghum", itemType: "grain" },
+  ];
+
+  assert.deepEqual(
+    filterMarkers(markers, "wild", new Set(["grain"])),
+    [markers[1]],
+  );
+  assert.deepEqual(filterMarkers(markers, "", new Set()), []);
+});
+
 test("all production coordinates resolve to valid, supported markers", () => {
   const coordinates = readJson("../src/lib/coordinates.json");
   const items = readJson("../src/lib/itemData.json");

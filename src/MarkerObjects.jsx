@@ -6,8 +6,8 @@ import items from "./lib/itemData.json";
 
 const markerObjects = buildMarkers(coordinates, items);
 
-function MarkerObjects({ filter }) {
-    const filteredMarkers = filterMarkers(markerObjects, filter);
+function MarkerObjects({ filter, visibleTypes }) {
+    const filteredMarkers = filterMarkers(markerObjects, filter, visibleTypes);
 
     return (
         <>
